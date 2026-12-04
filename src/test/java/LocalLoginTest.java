@@ -1,4 +1,4 @@
-
+import org.openqa.selenium.chrome.ChromeOptions;
 import java.io.File;
 
 import org.openqa.selenium.By;
@@ -14,20 +14,27 @@ public class LocalLoginTest {
 
     WebDriver driver;
 
-    @BeforeMethod
-    public void setUp() {
+    
+@BeforeMethod
+public void setUp() {
 
-        driver = new ChromeDriver();
+    ChromeOptions options = new ChromeOptions();
 
-        driver.manage().window().maximize();
+    options.addArguments("--headless=new");
+    options.addArguments("--no-sandbox");
+    options.addArguments("--disable-dev-shm-usage");
+    options.addArguments("--window-size=1920,1080");
 
-        String page = new File("webpage/login.html")
-                .getAbsoluteFile()
-                .toURI()
-                .toString();
+    driver = new ChromeDriver(options);
 
-        driver.get(page);
-    }
+    String page = new File("webpage/login.html")
+            .getAbsoluteFile()
+            .toURI()
+            .toString();
+
+    driver.get(page);
+}
+
 
     @Test
     public void validLoginTest() {
